@@ -8,7 +8,13 @@
 ### Hoe heb ik mijn eigen local storage opgezet?
 - welke filmpjes heb ik gekeken?
 - welke code heb ik geprobeerd?
-- 
+```js
+//test 1
+let dataKrijgen = localStorage.getItem("inkomen", "huishouden");
+let data2 = JSON.parse(dataKrijgen);
+console.dir(data2);
+console.log(dataKrijgen);
+```
 
 ### Hoe heb ik deze data naar een visualisatie gestuurd?
 - vertellen over: de data in de local storage kan je niet gelijk in een array of object zetten. Door setItem vertel je de local storage wat de value en key moet zijn als je de data ergens anders in wilt stoppen moet je gebruik maken van getItem. 
