@@ -1,4 +1,6 @@
 # mijn proces
+## note: De d3.js bar chart die ik gebruik hier heb ik van een oude code waar ik ook een bar chart in d3 heb gemaakt. Dit was mijn code: https://vizhub.com/ManoukK/c5757c39fd744066aa64668b02a92785
+
 ### Wat is local storage?
 Ik had eerst onderzoek gedaan naar hoe local storage werkt en wat het is. Hiervoor heb ik deze filmpjes gekeken. 
 - https://www.youtube.com/watch?v=k8yJCeuP6I8
@@ -189,4 +191,32 @@ const gasData = localStorage.getItem("gas");
 const gasJSON = JSON.parse(gasData);
 ```
 Ik vond het erg omslachtig om per post 2 regels code te gebruiken dus ik heb deze twee handelingen samengevoegd. Ik vond de code al zo lang en dit werkte!
+
+Ik kreeg nu wel gewoon de assen alleen werden er geen bars gemaakt. Ik had het op stack overflow gevraagd en daar wist gelukkig iemand het antwoord! Hier stelde ik mijn vraag: https://stackoverflow.com/questions/59736105/create-a-bar-chart-with-local-storage-data-drawing-the-bars-doesnt-work/59737214?noredirect=1#comment105623524_59737214 
+
+Dit was mijn oude code die niet werkte: 
+```js
+g.selectAll('.bar')
+      .data(results)
+    .enter().append('rect')
+        .attr('class', 'bar')
+        .attr('x', function(d){return xScale(posten(d))})
+        .attr('width', xScale.bandwidth())
+        .attr('y', function(d) {return yScale(bedragen(d))})
+        .attr('height', function(d){ return innerHeight - yScale(+d[bedragen(d)])});
+```
+
+Dit had mamoun othman geschreven op stack overflow. Nu kreeg ik wel bars te zien. 
+```js
+ g.selectAll('.bar')
+      .data(posten)
+    .enter().append('rect')
+        .attr('class', 'bar')
+        .attr('x', function(d){ return xScale(d)})
+        .attr('width', xScale.bandwidth())
+        .attr('y', function(d, i) {return yScale(bedragen[i])})
+        .attr('height', function(d, i){ return innerHeight - yScale(bedragen[i])});
+```
+
+Het probleem was dat .enter() alleen werkt op arrays en mijn results was geen array. Daar moest dus posten in komen te staan. Vervolgens bij x moest ik gewoon de xScale returnen ipv de Xscale met posten er in. Dit is ook wel logisch want de xScale stond al goed en ik kreeg dat ook op mijn site te zien. Bij i moest ik met i loopen door de items in een array. Ook dit is weer vrij logisch want nu stoppen de bars bij de goede hoogte. Vervolgens bij height moest ik weer door de items loopen met i om zo de hoogte van de bar chart te bepalen. 
 
