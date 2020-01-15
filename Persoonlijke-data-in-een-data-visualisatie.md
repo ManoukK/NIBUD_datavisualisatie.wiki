@@ -107,7 +107,6 @@ Nu heb ik handmatig elke input naar de local storage gestuurd doormiddel van set
 ![Schermafbeelding 2020-01-15 om 12 03 21](https://user-images.githubusercontent.com/45541885/72428947-10cddf80-378f-11ea-9ed3-2e934846607e.png)
 
 ### Hoe heb ik deze data naar een visualisatie gestuurd?
-
 Je krijgt de data uit de local storage door getItem. Vervolgens moet je het parsen naar json. Deze code hieronder werkte niet. Ik wist niet waarom dus heb ik wat anders geprobeerd. (Ik denk dat het komt omdat huishouden geen nummer is maar ik dacht dat het niet zou uitmaken.)
 ```js
 //test 1
@@ -121,13 +120,17 @@ Toen probeerde ik dit:
 Eerst maakte ik allemaal const's aan die aangaven dat ik items wil vanuit mijn local storage, dit deed is door getItem. Dit deed ik allemaal in een andere const zodat ik hieronder een array kon maken met objecten. Elk object had een key (de naam van het object) en een value (lijst met alles const's)
 #### hier heb ik alleen nog maar screenshots van, de rest had ik al verwijderd voordat ik de code ergens had opgeslagen. 
 ![Schermafbeelding 2020-01-14 om 12 59 59](https://user-images.githubusercontent.com/45541885/72429163-95206280-378f-11ea-887b-d6e4642dc3c4.png)
+
 De items die ik ophaalde uit de local storage zette ik in een array met een key en een value. 
+
 ![Schermafbeelding 2020-01-14 om 13 00 09](https://user-images.githubusercontent.com/45541885/72429171-99e51680-378f-11ea-8786-aef88f6e196c.png)
 
 In mijn console zag het er zo uit.
+
 ![Schermafbeelding 2020-01-14 om 13 03 10](https://user-images.githubusercontent.com/45541885/72429305-eb8da100-378f-11ea-86fe-860f7799d9de.png)
 
 Ik was bang dat dit niet ging werken omdat het niet op de code leek waar ik eerder mee werkte. Ik wist toen ook nog niet dat je de keys en values kan aanspreken (wat ik toen nodig had om door te gaan). Ik dacht dat je alleen de values kon oproepen door .value. Ik had heel omslachtig de structuur veranderd maar dit deed niks. 
+
 ![Schermafbeelding 2020-01-14 om 13 06 19](https://user-images.githubusercontent.com/45541885/72429376-18da4f00-3790-11ea-99e2-7f53757b27e5.png)
 
 Deze structuur leek heel erg op de code die ik al kende alleen nu was het probleem dat ik ze niet kon selecteren met .value. https://javascript.info/keys-values-entries Hier las ik dat je de values en keys kon krijgen uit de objects. Dit is wat ik nodig had een paar stappen terug. Ik ging terug naar mijn oude code en probeerde nu de keys en values te loggen. Dit werkte en in de console zag het er nu zo uit. 
