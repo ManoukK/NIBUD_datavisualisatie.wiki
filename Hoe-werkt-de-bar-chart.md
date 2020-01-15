@@ -1,0 +1,1 @@
+code los breken en uitleggen wat er gebeurd. 
