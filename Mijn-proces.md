@@ -237,9 +237,9 @@ d3.csv('/data/begrotingNIBUD2.csv', function(dataNIBUD) {
   render(resultsPersoonlijk, dataNIBUD);
 });
 ```
-Ik wilde delete gebruiken om zo de overbodige waardes eruit te filteren. Het probleem bij deze manier was dat alle objects niet samen in 1 lijst vielen. Het werden allemaal losse "elementen" in de console waardoor het ontzettend moeilijk werd om ze allemaal aan te spreken. Zo zag het er in de console uit: 
+Ik wilde delete gebruiken om zo de overbodige waardes eruit te filteren. Het probleem bij deze manier was dat alle objects niet samen in 1 lijst vielen. Het werden allemaal losse "elementen" in de console waardoor het ontzettend moeilijk werd om ze allemaal aan te spreken. Zo zag het er in de console uit. De cijfers zijn verborgen omdat deze privé moeten blijven: 
 
-![Schermafbeelding 2020-01-18 om 10 47 44](https://user-images.githubusercontent.com/45541885/72661910-7b298e80-39e0-11ea-96a1-e5b066087270.png)
+![photo_2020-01-18_11-48-04](https://user-images.githubusercontent.com/45541885/72662513-7668d880-39e8-11ea-9564-1a5454660a09.jpg)
 
 Ik had dit probleem in slack gegooid en Laurens stuurde een linkje met hoe hij een csv file uploadde naar javascript. https://vizhub.com/Razpudding/f99e6547637e4b029265fc053221b43b?edit=files&file=index.js Dit voorbeeld had ik gevolgd en gekeken of dat werkte. Helaas werkte dat niet. Dit was mijn code: 
 ```js
@@ -283,9 +283,9 @@ const dataNIBUD = d3.csv('/data/begrotingNIBUD2.csv')
     console.log(error)
   });
 ```
-Nu zag het er zo uit in de console. 
+Nu zag het er zo uit in de console. De cijfers zijn verborgen omdat deze privé moeten blijven.
 
-![Untitled_Artwork 8](https://user-images.githubusercontent.com/45541885/72662472-e2970c80-39e7-11ea-81a5-7a6f261d41a2.png)
+![photo_2020-01-18_11-48-07](https://user-images.githubusercontent.com/45541885/72662524-913b4d00-39e8-11ea-88d2-937f0b1e7792.jpg)
 
 ### csv .filter en 2 datasets combineren
 Ik wilde ook nog testen of het lukte om .filter te gebruiken op die dataset. Hiervoor had ik de hele dataset ingeladen en vervolgens een function gemaakt die zou moeten filteren. 
