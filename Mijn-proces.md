@@ -219,7 +219,7 @@ Dit had mamoun othman geschreven op stack overflow. Nu kreeg ik wel bars te zien
 
 Het probleem was dat .enter() alleen werkt op arrays en mijn results was geen array. Daar moest dus posten in komen te staan. Vervolgens bij x moest ik gewoon de xScale returnen ipv de Xscale met posten er in. Dit is ook wel logisch want de xScale stond al goed en ik kreeg dat ook op mijn site te zien. Bij i moest ik met i loopen door de items in een array. Ook dit is weer vrij logisch want nu stoppen de bars bij de goede hoogte. Vervolgens bij height moest ik weer door de items loopen met i om zo de hoogte van de bar chart te bepalen. 
 
-### csv inladen
+### csv inladen van het Nibud
 Het Nibud zelf had ook een database waar we iets mee wilde doen. Die database was een csv file. Ik wilde eerst een klein gedeelte uit de database halen om te kijken of alles zou werken. Als dat werkte wilde ik de hele database inladen en die zo filteren dat ik de juiste uitkomsten binnen krijg. 
 
 Allereerst probeerde ik het op deze manier: 
