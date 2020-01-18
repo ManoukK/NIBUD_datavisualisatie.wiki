@@ -285,7 +285,7 @@ const dataNIBUD = d3.csv('/data/begrotingNIBUD2.csv')
 ```
 Nu zag het er zo uit in de console. 
 
-![Schermafbeelding 2020-01-18 om 11 03 01](https://user-images.githubusercontent.com/45541885/72662047-1f600500-39e2-11ea-9241-ac9c6f48de4e.png)
+![Untitled_Artwork 8](https://user-images.githubusercontent.com/45541885/72662472-e2970c80-39e7-11ea-81a5-7a6f261d41a2.png)
 
 ### csv .filter en 2 datasets combineren
 Ik wilde ook nog testen of het lukte om .filter te gebruiken op die dataset. Hiervoor had ik de hele dataset ingeladen en vervolgens een function gemaakt die zou moeten filteren. 
