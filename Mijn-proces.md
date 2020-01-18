@@ -286,3 +286,37 @@ const dataNIBUD = d3.csv('/data/begrotingNIBUD2.csv')
 Nu zag het er zo uit in de console. 
 
 ![Schermafbeelding 2020-01-18 om 11 03 01](https://user-images.githubusercontent.com/45541885/72662047-1f600500-39e2-11ea-9241-ac9c6f48de4e.png)
+
+### csv .filter en 2 datasets combineren
+Ik wilde ook nog testen of het lukte om .filter te gebruiken op die dataset. Hiervoor had ik de hele dataset ingeladen en vervolgens een function gemaakt die zou moeten filteren. 
+```js
+  function opschonen (dataNIBUD) {
+    console.log("test filter", dataNIBUD)
+    return dataNIBUD.inkomen === "2500";
+  }
+```
+Helaas lukte dit niet en liet ik het even zitten. Uiteindelijk wil ik dit wel in mijn code hebben. Ik sprak al met Roy en Sjors en hen was het wel gelukt. Ik kijk binnenkort op hun Github hoe zij dat hebben gedaan. 
+
+Verder leek het mij heel handig als de local storage en de csv file in een "grote" lijst stond in javascript. Ik probeerde deze twee datasets samen te voegen en ook dit kreeg ik niet voor elkaar. Ik denk dat het komt omdat het van verschillende bronnen/soorten zijn. Hier wil ik later nog even onderzoek naar doen als ik tijd heb. 
+
+Zo zag mijn code er uit. Deze code heb ik als voorbeeld gekregen van Deanna. 
+```js
+  const dataset1 = dataNIBUD;
+  const dataset2 = resultsPersoonlijk;
+
+  function dataOphalen() {
+    Promise.all([(resultsPersoonlijk), (dataNIBUD)])
+      .then(([resultsPersoonlijk, dataNIBUD]) => {
+        console.log("hooooi", data)
+        const persoonlijkBedrag = Object.values(resultsPersoonlijk)
+        const persoonlijkPost = Object.keys(resultsPersoonlijk)
+        const nibudPost = dataNIBUD.post
+        const nibudBedrag = dataNIBUD.bedrag
+        render(data)
+      }
+    )
+    function loadData(resultsPersoonlijk, dataNIBUD) {
+      return data
+    }
+  };
+```
