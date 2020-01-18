@@ -219,3 +219,70 @@ Dit had mamoun othman geschreven op stack overflow. Nu kreeg ik wel bars te zien
 
 Het probleem was dat .enter() alleen werkt op arrays en mijn results was geen array. Daar moest dus posten in komen te staan. Vervolgens bij x moest ik gewoon de xScale returnen ipv de Xscale met posten er in. Dit is ook wel logisch want de xScale stond al goed en ik kreeg dat ook op mijn site te zien. Bij i moest ik met i loopen door de items in een array. Ook dit is weer vrij logisch want nu stoppen de bars bij de goede hoogte. Vervolgens bij height moest ik weer door de items loopen met i om zo de hoogte van de bar chart te bepalen. 
 
+### csv inladen
+Het Nibud zelf had ook een database waar we iets mee wilde doen. Die database was een csv file. Ik wilde eerst een klein gedeelte uit de database halen om te kijken of alles zou werken. Als dat werkte wilde ik de hele database inladen en die zo filteren dat ik de juiste uitkomsten binnen krijg. 
+
+Allereerst probeerde ik het op deze manier: 
+```js
+d3.csv('/data/begrotingNIBUD2.csv', function(dataNIBUD) {
+  delete dataNIBUD.huishouden;
+  delete dataNIBUD.woonsituatie;
+  delete dataNIBUD.inkomen;
+  delete dataNIBUD.jaar;
+  delete dataNIBUD.percentage;
+
+  .then()
+  // console.log(typeof dataNIBUD.bedrag);
+  console.log(dataNIBUD);
+  render(resultsPersoonlijk, dataNIBUD);
+});
+```
+Ik wilde delete gebruiken om zo de overbodige waardes eruit te filteren. Het probleem bij deze manier was dat alle objects niet samen in 1 lijst vielen. Het werden allemaal losse "elementen" in de console waardoor het ontzettend moeilijk werd om ze allemaal aan te spreken. Zo zag het er in de console uit: 
+
+![Schermafbeelding 2020-01-18 om 10 47 44](https://user-images.githubusercontent.com/45541885/72661910-7b298e80-39e0-11ea-96a1-e5b066087270.png)
+
+Ik had dit probleem in slack gegooid en Laurens stuurde een linkje met hoe hij een csv file uploadde naar javascript. https://vizhub.com/Razpudding/f99e6547637e4b029265fc053221b43b?edit=files&file=index.js Dit voorbeeld had ik gevolgd en gekeken of dat werkte. Helaas werkte dat niet. Dit was mijn code: 
+```js
+const dataBron = '/data/begrotingNIBUD2.csv';
+
+const data = d3.csv(dataBron, veranderArray)
+  .then(data => {
+    console.log(data)
+  });
+
+function veranderArray(){
+  return {
+    post: dataBron.post,
+    bedrag: Number(dataBron.bedrag),
+  }
+};
+```
+
+En dit kreeg ik in de console: 
+
+![Schermafbeelding 2020-01-18 om 10 53 07](https://user-images.githubusercontent.com/45541885/72661960-17539580-39e1-11ea-8e8c-57d3b2fc0f34.png)
+
+Het stond nu wel netjes, samen in een lijst maar alles was undefined of NaN. Ik ben toen een paar stappen terug gegaan en ik ging kijken naar mijn eigen code op vizhub, hoe ik het daar had gedaan. Toen kwam ik deze code tegen die ik had geschreven voor een van mijn tech-track opdrachten: https://vizhub.com/ManoukK/c5757c39fd744066aa64668b02a92785?edit=files&file=index.js IK gebruikte weliswaar geen csv maar JSON. Ik ging kijken of ik die ophaal-code niet kon gebruiken voor dit project en het lukte me om de csv op te halen zonder errors en om het gelijk een beetje op te schonen. 
+```js
+const dataNIBUD = d3.csv('/data/begrotingNIBUD2.csv')
+  .then(dataNIBUD => {
+      // console.log(dataNIBUD)
+        	return dataNIBUD.map(dataNIBUD => {
+            return {
+              post: dataNIBUD.post,
+              bedrag: Number(dataNIBUD.bedrag),
+              // inkomen: dataNIBUD.Inkomen
+            }
+        })
+    })
+  .then(dataNIBUD => {
+    // console.log(dataNIBUD)
+    renderNibud(dataNIBUD);
+  })
+  .catch(error => {
+    console.log(error)
+  });
+```
+Nu zag het er zo uit in de console. 
+
+![Schermafbeelding 2020-01-18 om 11 03 01](https://user-images.githubusercontent.com/45541885/72662047-1f600500-39e2-11ea-9241-ac9c6f48de4e.png)
