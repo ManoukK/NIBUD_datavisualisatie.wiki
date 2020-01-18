@@ -320,3 +320,15 @@ Zo zag mijn code er uit. Deze code heb ik als voorbeeld gekregen van Deanna.
     }
   };
 ```
+### Van csv tot bar chart 
+Daadwerkelijk een bar chart te creëren van de dataset ging nog best moeizaam. IK had veel geprobeerd uit mijn oude codes en uit de code van de local storage bar chart. Uiteindelijk kwam ik een link tegen die d.post (in mijn geval) gebruikte. Ik probeerde dat ook en toen werkte het ineens! 
+```js
+  const nibudBedrag = dataNIBUD => dataNIBUD.bedrag;
+
+  const nibudBedrag = dataNIBUD => d.bedrag;
+```
+Met de bovenste code werkte ik de hele tijd. Ik veranderde veel kleine dingen in de code maar uiteindelijk lag het aan deze regel. Toen ik het veranderde naar de onderste regen kreeg ik de bar chart! 
+
+![Schermafbeelding 2020-01-18 om 11 33 55](https://user-images.githubusercontent.com/45541885/72662358-7536ac00-39e6-11ea-9f1f-a15002e86595.png)
+
+Nu is het de bedoeling dat de csv bar chart en de local storage bar chart samen gevoegd worden. 
