@@ -1,4 +1,3 @@
-# mijn proces
 > ****note: De d3.js bar chart die ik gebruik hier heb ik van een oude code waar ik ook een bar chart in d3 heb gemaakt. Dit was mijn code: https://vizhub.com/ManoukK/c5757c39fd744066aa64668b02a92785****
 
 ### Wat is local storage?
