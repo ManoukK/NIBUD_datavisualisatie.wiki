@@ -332,3 +332,94 @@ Met de bovenste code werkte ik de hele tijd. Ik veranderde veel kleine dingen in
 ![Schermafbeelding 2020-01-18 om 11 33 55](https://user-images.githubusercontent.com/45541885/72662358-7536ac00-39e6-11ea-9f1f-a15002e86595.png)
 
 Nu is het de bedoeling dat de csv bar chart en de local storage bar chart samen gevoegd worden. 
+
+### CSV file opschonen en filteren 
+Ik Had mijn csv file al een klein beetje opgeschoond tijdens het inladen. Maar nu wilde ik de hele dataset in een csv file gebruiken. (Ik had eerst een klein stukje gepakt zodat ik alvast kon beginnen met de bar chart) Zodra de database is ingeladen schoon ik de items in de array op.
+```js
+  .then(data => {
+      console.log("ruwe data:", data)
+        return data.map(data => {
+            return {
+              post: data.Post,
+              bedrag: Number(data.Bedrag),
+              inkomen: Number(data.Inkomen),
+              huishouden: data.Huishouden,
+              woonsituatie: data.Woonsituatie,
+              jaar: Number(data.Jaar)
+            }
+        })
+    })
+```
+Ik heb er voor gekozen om het inkomen, huishouden, woonsituatie en jaar mee te laten rekenen zodat ik de mogelijkheid heb om daarop te filteren . Inkomen, jaar en bedrag worden omgezet in nummers en de nieuwe data word door getuurd. Met deze dataset ben ik verder gaan werken. Ik heb veel verschillende dingen geprobeerd die ik hieronder allemaal laat zien. 
+
+Deze regel code had ik van Roy: https://github.com/RoyCsuka/nibud/blob/master/src/cleanData.js
+```js
+    let huishoudenPaar = data.filter(data => data.huishouden == "Paar zonder kinderen");
+    console.log("filter huishouden", huishoudenPaar);
+```
+Dit werkte ook want nu kreeg ik in de console alle items die bij huishouden als waarde "Paar zonder kinderen" hadden. 
+Dit had ik nodig om verder te gaan. 
+
+Vervolgens dacht ik dat ik in die array door kon filteren. Dat deed ik met deze code:
+```js
+    let inkomenBedrag = huishoudenPaar.filter(data => huishoudenPaar.inkomen == 2000);
+    console.log("filter inkomen bedrag", inkomenBedrag);
+```
+Dit werkte niet en ik weet nu ook waarom. Ik moest daar sowieso geen data gebruiken maar huishoudPaar. Dit wist ik nog niet en ik dacht toen dat het probleem was dat ik deze filters in een nieuwe array moest stoppen. Dat probeerde ik met deze code. Ik wilde deze twee filters in een nieuwe array pushen met het idee dat ik hieruit een gefilterde array kreeg op basis van inkomen en huishouden. Ik begrijp nu ook dat dat niet werkt van je moet juist van het gefilterde inkomen het huishouden eruit filteren en niet deze allebei in een array stoppen.
+```js
+  const lijstje = [];
+  lijstje.push(huishoudenPaar);
+  lijstje.push(inkomenBedrag);
+
+  console.log("lijstje", lijstje);
+```
+Omdat ik het toen niet in een nieuwe array kon stoppen dacht ik dat ik het misschien op deze manier kon oplossen
+```js
+    console.log("in de function", newData);
+    let newData = data.filter(data => {
+      return data.map(data => {
+        data.woonsituatie == "gemiddelde hypotheek";
+        data.huishouden == "Paar zonder kinderen";
+        data.inkomen === 2000;
+      });
+    });
+```
+Ik wilde hier de data zo filteren dat je uiteindelijk alleen de items overhoud die voldoen aan deze eisen. Dit werkte ook niet op deze manier. Bij deze manier weet ik nog steeds niet helemaal waarom dit niet zou werken. 
+
+Daarna probeerde ik weer wat anders. Iets wat ik op stack overflow tegen kwam: https://stackoverflow.com/questions/54961169/how-to-filter-and-map-array-of-objects-in-javascript Dit deed ik allemaal binnen 1 function en misschien was dat een van de problemen waarom het niet werkte. Ik vond deze voorbeeld code ook wel heel lang. De voorbeeld code die ik van Roy had gekregen was veel korter en prettiger om te lezen. Maar op dat moment dacht ik dat ik echt door de data heen moest loopen met een map function zodat ik een nieuwe array terug kreeg waarmee ik verder kon filteren. Ook dit werkte niet. 
+
+```js
+const huishoudenPaar = data
+  .filter(data => data.huishouden.includes("Paar zonder kinderen"))
+  .map(({post,bedrag,inkomen,huishouden,woonsituatie,jaar}) => (({post,bedrag,inkomen,huishouden,woonsituatie,jaar})));
+
+// const huishoudenPaar = data.reduce(data => data.huishouden == "Paar zonder kinderen");
+console.log("filter huishouden", huishoudenPaar);
+
+const inkomenBedrag = huishoudenPaar
+  .filter(huishoudenPaar => huishoudenPaar.inkomen.includes(2000))
+  .map(({post,bedrag,inkomen,huishouden,woonsituatie,jaar}) => (({post,bedrag,inkomen,huishouden,woonsituatie,jaar})));
+```
+
+Vervolgens probeerde ik deze code: 
+```js
+function opschonen(data){
+  const inkomenBedrag = data.filter(data => data.inkomen == 2000);
+  console.log("filter inkomen bedrag", inkomenBedrag);
+  test(inkomenBedrag);
+  return inkomenBedrag;
+};
+
+
+function test(inkomenBedrag){
+  const huishoudenPaar = inkomenBedrag.filter(inkomenBedrag => inkomenBedrag.huishouden == "Eenouder met 1 kind");
+  console.log("filter huishouden", huishoudenPaar);
+};
+```
+In de functions heb ik het stukje code van Roy in gezet vervolgens stuur ik die array door naar de andere function. Eerst kreeg ik een lege array terug in de console. Ik begreep niet hoe dat kon en kwam er achter dat er geen combinatie was met inkomen: 2000 en huishouden: paar zonder kinderen. Ik ben in de console gaan zoeken (in de ruwe array) naar een kloppende combinatie en kwam erachter dat sommige gegevens in de items helemaal niet kloppen. Ik ben in de CVS file gaan kijken en ik denk dat het komt omdat telefoon tv en internet in de titels komma's heeft. Dit heb ik in excel aangepast zodat de csv file zonder problemen gescheiden kan worden door komma's. Ook waren sommige vakjes in de excel leeg waardoor alles op begon te schuiven. Dit heb ik gefixed door er nulletjes van te maken. Deze waardes gaan wij in het grafiek niet gebruiken dus het is niet erg om 0 voor te zetten. Bij inkomen waren er lege vakjes onder bedrag wat betekend dat mensen die daaronder vielen eigenlijk geen inkomen hadden. Dus een 0 kan daar prima staan. Verder was het ook een probleem dat ik twee == had staan ipv een. Dat zorgde ook voor niet correcte arrays
+```js
+// Dit had ik eerst
+const inkomenBedrag = data.filter(data => data.jaar == 2019);
+// Toen ik dit deed kreeg ik wel alle juiste data
+const inkomenBedrag = data.filter(data => data.jaar = 2019);
+```
