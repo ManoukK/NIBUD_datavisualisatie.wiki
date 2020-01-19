@@ -4,6 +4,7 @@
 Ik had eerst onderzoek gedaan naar hoe local storage werkt en wat het is. Hiervoor heb ik deze filmpjes gekeken. 
 - https://www.youtube.com/watch?v=k8yJCeuP6I8
 - https://www.youtube.com/watch?v=AUOzvFzdIk4
+
 Local storage zorgt er voor dat de gegevens die de gebruiker in een formulier in vult opgeslagen worden op zijn web-browser. De gegevens worden lokaal opgeslagen. Dus als ik wat op mijn laptop invul kan je ook alleen die gegevens op die laptop zien. Naast local storage is er ook session storage. Session storage is bijna hetzelfde als local storage alleen wanneer iemand zijn tab sluit word ook de data verwijderd. 
 
 ### Waarom local storage en niet session storage?
