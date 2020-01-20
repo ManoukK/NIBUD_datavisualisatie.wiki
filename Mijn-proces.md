@@ -491,5 +491,25 @@ const yScale = d3.scaleLinear()
    .domain([0, d3.max(combinedArrays, function(d){return d.bedrag})])
    .range([innerHeight, 0]);
 ```
-Nu heb ik een y as die mee schaalt op de hoogste waarde.
+Nu heb ik een y as die mee schaalt op de hoogste waarde. Voor dit idee heb ik wel mijn local storage array aan moeten passen. Die ziet er nu zo uit: 
+```js
+//dit is een deel van de array die ik maak
+const resultsPersoonlijk = [
+    {
+      post: "gas",
+      bedrag: gasData,
+    },
+    {
+      post: "elektriciteit",
+      bedrag: elektriciteitData
+    },
+    {
+      post: "water",
+      bedrag: waterData
+    },
+    {
+      post: "lokale lasten",
+      bedrag: lokaleLastenData
+    },
+```
 
