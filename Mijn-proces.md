@@ -424,3 +424,72 @@ const inkomenBedrag = data.filter(data => data.jaar == 2019);
 // Toen ik dit deed kreeg ik wel alle juiste data
 const inkomenBedrag = data.filter(data => data.jaar = 2019);
 ```
+
+### Twee bar charts samen voegen
+Ik heb nu twee losse bar charts gemaakt en wil deze samen voegen. Eerst heb ik beide array's in de function gezet waar ik de bar chart in maak. 
+
+Om twee losse bars te maken heb ik twee x-assen gemaakt. De domains moesten allebei anders en per "bar chart" geef ik een andere xScale aan die erbij hoort. 
+```js
+  //per post een bar maken
+  const xScalePersoonlijk = d3.scaleBand()
+  .domain(resultsPersoonlijk.map(function(d){return d.post}))
+    // .domain(xValue)
+    .range([0, innerWidth])
+    .padding(0.2);
+
+    //per post een bar maken
+  const xScaleNibud = d3.scaleBand()
+    .domain(schoneData.map(function(d){return d.post}))
+    .range([0, innerWidth])
+    .padding(0.2);
+```
+Nu zag de bar chart er zo uit en dat is helemaal niet handig. 
+
+![Schermafbeelding 2020-01-20 om 17 27 34](https://user-images.githubusercontent.com/45541885/72742562-48cb8d00-3baa-11ea-8d01-9e8bcc5c526e.png)
+
+Ik dacht dat het misschien handig was om de fill leeg te laten en de stroke een kleur te geven. Toen ik dat deed vond ik het niet mooi dat de stroke over de assen viel aan de onderkant. Ik kon nergens vinden hoe je dat op kan lossen dus het leek mij leuk om in plaats van rect's te gebruiken lines te maken. 
+
+![Schermafbeelding 2020-01-20 om 17 31 51](https://user-images.githubusercontent.com/45541885/72742798-c7282f00-3baa-11ea-9e2f-adf1a2a667ef.png)
+
+De lines had ik gemaakt met dit stukje code:
+```js
+  g.selectAll('.lineNibud')
+    .data(schoneData)
+    .enter().append("path")
+    .attr('class', 'lineNibud')
+    .attr("d", function(d){
+      //volgonde is x, y 
+      // m = verplicht. Een path moet beginnen met een m anders word er niks gemaakt. 
+      // nu beginnen ze op de x-as helemaal onderaan
+      let makeLineValues = 'm' + xScaleNibud(d.post) + ',' + innerHeight;
+      //v = verticaal, alle lijnen worden nu verticaal gemaakt. Ik zet er een - voor zodat het omhoog gaat ipv naar beneden
+      makeLineValues += 'v' + '-' + (innerHeight - yScale(d.bedrag));
+      //h = horizontaal, alle lijnen die ik nu maak worden horizontaal gemaakt.
+      makeLineValues += 'h' + xScale.bandwidth();
+      //v = verticaal, alle lijnen worden nu verticaal gemaakt. Nu staat er geen - voor want ze gaan onaar beneden
+      makeLineValues += 'v' + (innerHeight - yScale(d.bedrag))
+
+    console.log(makeLineValues);
+    return makeLineValues
+  });
+```
+
+Nu ziet de grafiek er zo uit. De lijnen op de x as zijn weg want in de code hierboven heb ik die niet getekend. 
+
+![Schermafbeelding 2020-01-20 om 17 35 07](https://user-images.githubusercontent.com/45541885/72743298-add3b280-3bab-11ea-9176-66451f49fc27.png)
+
+Ik had eerst ook het probleem dat de y as niet mee schaalde. Dit zie je niet in de screenshots maar het zag er eerst zo uit. 
+
+![Schermafbeelding 2020-01-20 om 17 41 45](https://user-images.githubusercontent.com/45541885/72743584-40745180-3bac-11ea-8adf-998288fb82c7.png)
+
+Door deze regels code schrijven kreeg ik het voor elkaar om twee losse arrays samen te voegen naar een grote array. Dit gebeurd door concat. Dit heb ik alleen nodig om de hoogte van de y as te berekenen. 
+```js
+const combinedArrays = schoneData.concat(resultsPersoonlijk);
+console.log(combinedArrays);
+
+const yScale = d3.scaleLinear()
+   .domain([0, d3.max(combinedArrays, function(d){return d.bedrag})])
+   .range([innerHeight, 0]);
+```
+Nu heb ik een y as die mee schaalt op de hoogste waarde.
+
