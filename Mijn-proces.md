@@ -561,3 +561,4 @@ const gasBerekening = Math.round(((eigen[0] / nibud[0]) - 1) * 100);
   if (gasBerekening >= 1000){gas = gasBerekening / 10;} 
   else {gas = gasBerekening};
 ```
+Dit zijn wel weer extra regels code maar zo vermijd ik wel deze error
