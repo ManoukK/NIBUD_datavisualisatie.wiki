@@ -550,3 +550,14 @@ Het probleem is wel dat ik dit 17 keer moet schrijven en het moet pushen in een 
 ```js
   const gasBerekening = Math.round(((eigen[0] / nibud[0]) - 1) * 100);
 ```
+
+Nu ik alle goede berekeningen had, kwam ik erachter dat de berekeningen soms helemaal niet kloppen. Zo had ik bijvoorbeeld zelf 200 euro aan schoolkosten berekend en nibud adviseerde 5. 200:5=50-1=49*100= 3900%. Dat klopt natuurlijk helemaal niet maar stel iemand vult zoiets in dan moet ik wel in mijn code al iets schrijven wat die error vermijd. De grafiek zag er dan nu ook zo uit: 
+
+![Schermafbeelding 2020-01-21 om 16 18 37](https://user-images.githubusercontent.com/45541885/72817646-6b24df80-3c6a-11ea-95fc-f9663795b6c0.png)
+
+Om dit probleem te voorkomen moet ik bij elke rekensom dit eronder schrijven. 
+```js
+const gasBerekening = Math.round(((eigen[0] / nibud[0]) - 1) * 100);
+  if (gasBerekening >= 1000){gas = gasBerekening / 10;} 
+  else {gas = gasBerekening};
+```
