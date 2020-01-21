@@ -512,4 +512,37 @@ const resultsPersoonlijk = [
       bedrag: lokaleLastenData
     },
 ```
+### Assen omdraaien
 
+### Min waardes in een grafiek 
+
+### Procentuele berekening maken
+Dankzij Laurens kwam ik eruit hoe ik de bedragen om moest rekenen naar procenten die in de min en in de plus kunnen vallen. 
+De berekening ging als volgt: 
+- eigenBedrag : nibudAdvies = A
+- A - 1 = B
+- B x 100 = procent
+
+In code moest het in deze volgorde. Eerst probeerde ik stap 1 en dat ging al stroef. Deze drie manieren had ik geprobeerd. 
+```js
+const delenDoorElkaar = resultsPersoonlijk.map(function(d){return d.bedrag}) / schoneData.map(function(d){return d.bedrag})
+```
+`` js
+const delenDoorElkaar = resultsPersoonlijk.map(function(d){return d.bedrag / schoneData.map(function(d){return d.bedrag})})
+```
+```js
+const eigen = resultsPersoonlijk.map(function(d){return d.bedrag});
+const nibud = schoneData.map(function(d){return d.bedrag});
+const delenDoorElkaar = eigen / nibud;
+```
+Als ik deze manieren in de console zag kreeg ik terug dat het geen nummers waren (NaN). Ik weet niet zo goed wat ik hier fout doe maar dit stukje code lukte wel:
+```js
+  const eigen = resultsPersoonlijk.map(function(d){return d.bedrag})
+  const nibud = schoneData.map(function(d){return d.bedrag})
+
+  const gasBerekening = ((eigen[0] / nibud[0]) - 1) * 100;
+```
+Het probleem is wel dat ik dit 17 keer moet schrijven en het moet pushen in een array. Beetje omslachtig maar ik weet niet hoe ik het anders moet oplossen. In de console krijg ik nu wel bedragen terug met heel veel cijfers achter de komma. Dit heb ik nu opgelost met math.round.
+```js
+  const gasBerekening = Math.round(((eigen[0] / nibud[0]) - 1) * 100);
+```
