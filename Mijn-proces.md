@@ -513,8 +513,20 @@ const resultsPersoonlijk = [
     },
 ```
 ### Assen omdraaien
+Om de asses op te draaien heb ik alle xScales en yScales omgedraaid. Da=it was niet heel moeilijk en ik hield een voorbeeld erbij die ik voor een ander project heb gebruikt. De voorbeeld code kan je hier zien: https://github.com/ManoukK/Frontend-data/wiki/Visualisatie-maken-in-D3-(proces)
 
 ### Min waardes in een grafiek 
+Aan hey begin van dit project had ik al een grafiek gemaakt in D3 die erg leek op het voorbeeld. Mijn huidige grafiek laat geen min waardes toe dus daar heb je wat regels code voor nodig zodat dit wel mogelijk is. De code die ik al eerder had geschreven staat hier: https://vizhub.com/ManoukK/22871b7351294b42aeb61a5af5d2e1c2
+Dit is het voorbeeld die ik gebruikte: https://bl.ocks.org/mbostock/2368837
+
+Dankzij deze regels code worden er negatieve waardes geaccepteerd: 
+```js
+const xScale = d3.scaleLinear()
+    // zorgt ervoor dat bedragen in de min kunnen staan. 
+    .domain(d3.extent(procentenArray, function(d){return d.bedrag}))
+    .range([0, innerWidth]);
+```
+Extent zorgt ervoor dat de minimale waarde en de maximale waarde uit een array word berekend. De domain word daar op aangepast. Dit werkt anders dan d3.max, die kijkt alleen naar de maximale waarde en de minimale is standaard 0, tenzij je handmatige de minimale waarde aanpast. 
 
 ### Procentuele berekening maken
 Dankzij Laurens kwam ik eruit hoe ik de bedragen om moest rekenen naar procenten die in de min en in de plus kunnen vallen. 
@@ -564,3 +576,20 @@ const gasBerekening = Math.round(((eigen[0] / nibud[0]) - 1) * 100);
 Dit zijn wel weer extra regels code maar zo vermijd ik wel deze error. Nu ziet de bar chart er zo uit en dat is al veel beter leesbaar dan de vorige versie
 
 ![Schermafbeelding 2020-01-21 om 18 52 50](https://user-images.githubusercontent.com/45541885/72829532-3ff8bb00-3c7f-11ea-9b09-a4d34d51845c.png)
+
+### Negatieve en positieve kleuren
+Dankzij het voorbeeld (https://bl.ocks.org/mbostock/2368837) hierboven is het ook gelukt om de negatieve waardes een andere kleur te geven dan de positieve. Als je een rect aanmaakt moet de deze regel code als class meegeven.
+```js
+.attr("class", function (d) {return "bar bar--" + (d.bedrag < 0 ? "negative" : "positive")})
+```
+Hier word gekeken of de waarde onder of boven de 0 uitkomt. Aan de hand van die uitkomst word er een class aan toegevoegd. Deze twee classes moet je nog wel stylen in css en dat doe je op deze manier. 
+```css
+.bar--positive {
+    fill: darkorange;
+  }
+  
+.bar--negative {
+    fill: steelblue;
+  }
+```
+Nu heeft de bar chart twee verschillende kleuren!
