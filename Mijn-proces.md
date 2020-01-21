@@ -527,15 +527,19 @@ In code moest het in deze volgorde. Eerst probeerde ik stap 1 en dat ging al str
 ```js
 const delenDoorElkaar = resultsPersoonlijk.map(function(d){return d.bedrag}) / schoneData.map(function(d){return d.bedrag})
 ```
+
 `` js
 const delenDoorElkaar = resultsPersoonlijk.map(function(d){return d.bedrag / schoneData.map(function(d){return d.bedrag})})
 ```
+
 ```js
 const eigen = resultsPersoonlijk.map(function(d){return d.bedrag});
 const nibud = schoneData.map(function(d){return d.bedrag});
 const delenDoorElkaar = eigen / nibud;
 ```
+
 Als ik deze manieren in de console zag kreeg ik terug dat het geen nummers waren (NaN). Ik weet niet zo goed wat ik hier fout doe maar dit stukje code lukte wel:
+
 ```js
   const eigen = resultsPersoonlijk.map(function(d){return d.bedrag})
   const nibud = schoneData.map(function(d){return d.bedrag})
