@@ -561,4 +561,6 @@ const gasBerekening = Math.round(((eigen[0] / nibud[0]) - 1) * 100);
   if (gasBerekening >= 1000){gas = gasBerekening / 10;} 
   else {gas = gasBerekening};
 ```
-Dit zijn wel weer extra regels code maar zo vermijd ik wel deze error
+Dit zijn wel weer extra regels code maar zo vermijd ik wel deze error. Nu ziet de bar chart er zo uit en dat is al veel beter leesbaar dan de vorige versie
+
+![Schermafbeelding 2020-01-21 om 18 52 50](https://user-images.githubusercontent.com/45541885/72829532-3ff8bb00-3c7f-11ea-9b09-a4d34d51845c.png)
