@@ -528,7 +528,7 @@ In code moest het in deze volgorde. Eerst probeerde ik stap 1 en dat ging al str
 const delenDoorElkaar = resultsPersoonlijk.map(function(d){return d.bedrag}) / schoneData.map(function(d){return d.bedrag})
 ```
 
-`` js
+```js
 const delenDoorElkaar = resultsPersoonlijk.map(function(d){return d.bedrag / schoneData.map(function(d){return d.bedrag})})
 ```
 
