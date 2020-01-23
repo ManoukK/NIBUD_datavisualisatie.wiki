@@ -622,7 +622,66 @@ Deze regel zorgt ervoor dat er lijnen komen bij de ticks op de x as. Ik heb aang
 ```js
   xAxisMaker.tickSize(-innerHeight);
 ```
+![Schermafbeelding 2020-01-23 om 16 07 36](https://user-images.githubusercontent.com/45541885/72996177-89214a00-3dfa-11ea-9e16-65cc85d135ab.png)
 
 ### Bar charts gesorteerd
+Om de bars te sorteren op hoogste naar laagste waarde heb ik deze regel code gebruikt:
+descending zorgt ervoor dat het van hoog naar laag gaat. Je hebt ook ascending en die doet het omgekeerde. Dankzij de function sort word de cleanData array opnieuw gesorteerd. 
+```js
+  cleanData.sort(function(a, b) {return d3.descending(a.bedrag, b.bedrag)});
+```
+
+![Schermafbeelding 2020-01-23 om 16 12 28](https://user-images.githubusercontent.com/45541885/72996528-3005e600-3dfb-11ea-8707-68b8fcdfaf10.png)
 
 ### Tooltip met meer informatie
+Ook wilde we een tooltip die de gebruiker meer informatie kan geven. We wilde in de tooltip kunnen zien welk bedrag je hebt uitgegeven en wat het Nibud adviseert om uit te geven. Dat heb ik op deze manier op gelost: 
+
+Eerst moest ik ervoor zorgen dat in de array waarmee ik de bar chart maak ook de data in komt te staan van het Nibud en wat je zelf in het formulier hebt in gevuld. Dat deed ik door deze onderste twee regels toe te voegen aan de array waarmee ik te werk ga. dit [0] betekend dat het de eerste item uit de array is. Dit kan ik veilig doen omdat de array's op goede volgorde staan en omdat ik de array van het Nibud al helemaal klein het gemaakt tot ik alleen nog de nodige dingen overhou. 
+```js
+const cleanData = [
+    {
+      post: "Gas",
+      bedrag: gas,
+      eigenBedrag: personalSpending[0],
+      nibudAdvies: nibudSpendingAdvice[0]
+    },
+```
+Vervolgens heb ik de tooltip gemaakt dankzij deze link: https://bl.ocks.org/alandunning/274bf248fd0f362d64674920e85c1eb7
+De tooltip functie "plak" je aan het stukje code waar je je bar chart maakt. Dat ziet er zo uit:
+```js
+ .on("mousemove", function(d){
+      tooltip
+        .style("left", d3.event.pageX - 50 + "px")
+        .style("top", d3.event.pageY - 110 + "px")
+        .style("display", "inline-block")
+        .html((d.post) + "<br>" + "<br>" + "Advies: " + '€' + (d.nibudAdvies) + "<br>" + "Uitgegeven: " + '€' (d.eigenBedrag));
+    })
+    .on("mouseout", function(d){ 
+      tooltip
+        .style("display", "none");
+    });   
+```
+bij .style geef je aan wat de afstand moet zijn tussen de tooltip en jouw muis. In .html zet je neer wat je wilt zien in de tooltip en voor enters gebruik je een break element. Verder heb je ook de code nodig die de tooltip weg haalt als je er niet over heen hovert. Dat gebeurd bij mouse out. 
+
+Om de tooltip te laten werken moet je het wel eerst aanroepen boven in de function met deze code:
+```js
+const tooltip = d3.select("body").append("div").attr("class", "toolTip");
+```
+
+Ook is het belangrijk dat je css code er in hebt staan want anders zie je de tooltip niet terwijl het wel misschien werkt. Ik heb deze standaard code erin gezet uit het linkje en het aangepast op eigen smaak. 
+```css
+.toolTip {
+    position: absolute;
+    display: none;
+    min-width: 80px;
+    height: auto;
+    background: none repeat scroll 0 0 #ffffff;
+    border: 1px solid #707070;
+    padding: 14px;
+    text-align: center;
+    color: #707070;
+}
+```
+
+en dan krijg je dit te zien: 
+![Schermafbeelding 2020-01-23 om 16 26 35](https://user-images.githubusercontent.com/45541885/72997819-28474100-3dfd-11ea-9c6b-7f30a5695ac4.png)
