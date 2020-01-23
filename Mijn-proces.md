@@ -593,3 +593,36 @@ Hier word gekeken of de waarde onder of boven de 0 uitkomt. Aan de hand van die 
   }
 ```
 Nu heeft de bar chart twee verschillende kleuren!
+
+## Puntjes op de i 
+Om de bar chart nog mooier te maken heb ik een aantal kleine dingen toegevoegd. 
+
+### % teken op de x as
+Om de procenten op de x as te zetten heb ik mijn code verdeelt met const. Eerst werkte ik met g.append alleen om dat de procenten-teken erachter te krijgen is best lastig. Eerst heb ik een const aangemaakt die de x as maakt en vervolgens heb ik een xAxis const aangemaakt die er voor zorgt dat de x as binnen de g(svg group) valt.  
+```js
+  const xAxisMaker = d3.axisBottom(xScale);
+
+  const xAxis = g.append('g')
+    .call(xAxisMaker);
+
+  xAxis.attr('transform', `translate(0,${innerHeight})`);
+  xAxis.selectAll('text')
+    .attr('y', 15)
+    .style('font-size', '1em')
+```
+Vervolgens voeg ik deze regel toe. Hiermee zorg je ervoor dat het tickFormat (de cijfers in de x as) een bepaalde waarde krijgt. Je hebt veel verschillende stukjes code voor veel verschillende formats maar je kan ook gewoon een karakter achter de waardes plaatsen. Dit heb ik gedaan omdat ik geen goede format kon vinden voor procenten zonder dat ik cijfers achter de komma krijg. 
+```js
+xAxisMaker.tickFormat(function(d){return d + "%"});
+```
+
+### Achtergrond lijnen 
+Na het stukje code voor het procenten teken heb ik met datzelfde stukje code ook achtergrond lijnen gemaakt. 
+
+Deze regel zorgt ervoor dat er lijnen komen bij de ticks op de x as. Ik heb aangegeven dat ze zo hoog moeten worden als de innerHeight en met een - er voor lopen de lijnen omhoog in plaats van naar beneden. 
+```js
+  xAxisMaker.tickSize(-innerHeight);
+```
+
+### Bar charts gesorteerd
+
+### Tooltip met meer informatie
